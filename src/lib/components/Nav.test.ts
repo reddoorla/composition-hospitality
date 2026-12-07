@@ -1,11 +1,30 @@
-import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
+import { describe, it, expect, beforeAll, beforeEach, afterEach, vi } from "vitest";
 import { render, fireEvent, cleanup } from "@testing-library/svelte";
 import Nav from "./Nav.svelte";
 
 // jsdom has no WAAPI (Element.animate), so we report reduced motion: the
-// $lib/transitions wrappers then collapse durations to 0 and Svelte skips the
-// animation machinery entirely. This is the same path real reduced-motion
-// users hit in production.
+// $lib/transitions wrappers then collapse durations to 0, the same path real
+// reduced-motion users hit in production. A zero duration no longer means
+// Svelte skips the animation machinery: since svelte 5.59.2 (sveltejs/svelte
+// #19444) an outro with `css` commits its end frame through
+// `element.animate([frame], { duration: 0 })` before removing the element, so
+// without a stub the dialog's fade-out throws and the dialog is never removed.
+// The stub only has to exist: Svelte finishes a zero-length outro itself,
+// synchronously, as a browser does (checked in Chromium on 5.57.3 and 5.60.2).
+beforeAll(() => {
+  if (!Element.prototype.animate) {
+    Element.prototype.animate = () =>
+      ({
+        cancel: () => {},
+        finish: () => {},
+        play: () => {},
+        pause: () => {},
+        finished: Promise.resolve(),
+        onfinish: null,
+      }) as unknown as Animation;
+  }
+});
+
 function mockMatchMedia(reducedMotion: boolean) {
   window.matchMedia = vi.fn().mockImplementation((query: string) => ({
     matches: query === "(prefers-reduced-motion: reduce)" ? reducedMotion : false,
