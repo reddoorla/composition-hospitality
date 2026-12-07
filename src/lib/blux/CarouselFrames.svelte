@@ -61,9 +61,9 @@
                   <span class={frame.role ? `txt-role-${frame.role}` : ""}>{frame.caption}</span>
                 {/if}
                 {#if frame.subcaption}
-                  <span class={frame.subrole ? `txt-role-${frame.subrole}` : ""}
-                    >{frame.subcaption}</span
-                  >
+                  <span class={frame.subrole ? `txt-role-${frame.subrole}` : ""}>
+                    {frame.subcaption}
+                  </span>
                 {/if}
               </span>
             </figcaption>
