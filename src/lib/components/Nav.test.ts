@@ -9,8 +9,10 @@ import Nav from "./Nav.svelte";
 // #19444) an outro with `css` commits its end frame through
 // `element.animate([frame], { duration: 0 })` before removing the element, so
 // without a stub the dialog's fade-out throws and the dialog is never removed.
-// The stub only has to exist: Svelte finishes a zero-length outro itself,
-// synchronously, as a browser does (checked in Chromium on 5.57.3 and 5.60.2).
+// The stub only has to exist: Svelte calls the outro's finish itself,
+// synchronously, without waiting on the Animation. In a real browser the menu
+// closes the same way on 5.57.3 and 5.60.2 (driven in Chromium on
+// composition-hospitality, whose Nav.svelte and $lib/transitions are identical).
 beforeAll(() => {
   if (!Element.prototype.animate) {
     Element.prototype.animate = () =>
