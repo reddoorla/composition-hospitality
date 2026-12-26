@@ -1,4 +1,5 @@
 import { defineConfig } from "@playwright/test";
+import { readFileSync } from "node:fs";
 import base from "@reddoorla/maintenance/configs/playwright-a11y";
 
 // Emulate reduced motion in tests: instant scrollIntoView (no long animated
@@ -14,6 +15,21 @@ import base from "@reddoorla/maintenance/configs/playwright-a11y";
 // it stays portable across pnpm/npm) and aim Playwright's baseURL + readiness
 // probe at it. Unset (local `pnpm test:smoke`) → the shared base's fixed 5173.
 const smokePort = process.env.REDDOOR_SMOKE_PORT;
+// vite 8.4 refuses a second `vite dev` for one project ("Found another Vite
+// dev process ... Pass --bypass-lock"), whatever the port; vite 8.3 rejects
+// that flag, so it follows the installed version. Inline rather than imported
+// from the shared base, so this file loads with any maintenance version.
+// It reads only the site's own node_modules (the base also walks parents).
+function viteHasCommandLock(): boolean {
+  try {
+    const { version } = JSON.parse(readFileSync("node_modules/vite/package.json", "utf8"));
+    const [major = 0, minor = 0] = String(version).split(".").map(Number);
+    return major > 8 || (major === 8 && minor >= 4);
+  } catch {
+    return false;
+  }
+}
+const lockBypass = viteHasCommandLock() ? " --bypass-lock" : "";
 
 export default defineConfig({
   ...base,
@@ -25,7 +41,7 @@ export default defineConfig({
   ...(smokePort
     ? {
         webServer: {
-          command: `npm run vite:dev -- --port ${smokePort} --strictPort`,
+          command: `npm run vite:dev -- --port ${smokePort} --strictPort${lockBypass}`,
           url: `http://localhost:${smokePort}/dev/a11y-fixtures`,
           reuseExistingServer: !process.env.CI,
           timeout: 120_000,
