@@ -179,8 +179,8 @@ importers:
         specifier: ^7.21.8
         version: 7.24.0
       '@prismicio/svelte':
-        specifier: ^2.2.1
-        version: 2.2.4(@prismicio/client@7.24.0)(@sveltejs/kit@2.70.4(@sveltejs/vite-plugin-svelte@7.4.0(svelte@5.63.0(@typescript-eslint/types@8.79.0))(vite@8.4.6(@types/node@26.6.12)(jiti@2.7.0)))(svelte@5.63.0(@typescript-eslint/types@8.79.0))(typescript@6.0.3)(vite@8.4.6(@types/node@26.6.12)(jiti@2.7.0)))(svelte@5.63.0(@typescript-eslint/types@8.79.0))
+        specifier: ^3.0.0
+        version: 3.3.1(@prismicio/client@7.24.0)(@sveltejs/kit@2.70.4(@sveltejs/vite-plugin-svelte@7.4.0(svelte@5.63.0(@typescript-eslint/types@8.79.0))(vite@8.4.6(@types/node@26.6.12)(jiti@2.7.0)))(svelte@5.63.0(@typescript-eslint/types@8.79.0))(typescript@6.0.3)(vite@8.4.6(@types/node@26.6.12)(jiti@2.7.0)))(svelte@5.63.0(@typescript-eslint/types@8.79.0))
       '@reddoorla/maintenance':
         specifier: ^0.97.0
         version: 0.97.0(@sveltejs/kit@2.70.4(@sveltejs/vite-plugin-svelte@7.4.0(svelte@5.63.0(@typescript-eslint/types@8.79.0))(vite@8.4.6(@types/node@26.6.12)(jiti@2.7.0)))(svelte@5.63.0(@typescript-eslint/types@8.79.0))(typescript@6.0.3)(vite@8.4.6(@types/node@26.6.12)(jiti@2.7.0)))(jiti@2.7.0)(playwright-core@1.66.1)(supports-color@11.0.0)(svelte@5.63.0(@typescript-eslint/types@8.79.0))(typescript@6.0.3)
@@ -944,13 +944,13 @@ packages:
     peerDependencies:
       '@prismicio/client': ^7
 
-  '@prismicio/svelte@2.2.4':
-    resolution: {integrity: sha512-6h562Vop4V5EBaRWM+IwwNwO8IXR1zwSLnFC3J79ZxW93XrfqtJ3XD+uDHYL8mLyl9wXxzC3Odv59gul49vMkA==}
+  '@prismicio/svelte@3.3.1':
+    resolution: {integrity: sha512-9o+hP6tnT7h0CFTvKIn6rzfaKc9Ucw1U4LqhlIoGyLWGMDjNrpUq32s3qiTvYFtcJG95ZklFxWA8TAZ8QJSSCg==}
     engines: {node: '>=22'}
     peerDependencies:
-      '@prismicio/client': '>=7'
-      '@sveltejs/kit': ^2
-      svelte: ^5
+      '@prismicio/client': ^7.24.0
+      '@sveltejs/kit': ^3.0.0
+      svelte: ^5.16.0
     peerDependenciesMeta:
       '@sveltejs/kit':
         optional: true
@@ -3911,7 +3911,7 @@ snapshots:
     dependencies:
       '@prismicio/client': 7.24.0
 
-  '@prismicio/svelte@2.2.4(@prismicio/client@7.24.0)(@sveltejs/kit@2.70.4(@sveltejs/vite-plugin-svelte@7.4.0(svelte@5.63.0(@typescript-eslint/types@8.79.0))(vite@8.4.6(@types/node@26.6.12)(jiti@2.7.0)))(svelte@5.63.0(@typescript-eslint/types@8.79.0))(typescript@6.0.3)(vite@8.4.6(@types/node@26.6.12)(jiti@2.7.0)))(svelte@5.63.0(@typescript-eslint/types@8.79.0))':
+  '@prismicio/svelte@3.3.1(@prismicio/client@7.24.0)(@sveltejs/kit@2.70.4(@sveltejs/vite-plugin-svelte@7.4.0(svelte@5.63.0(@typescript-eslint/types@8.79.0))(vite@8.4.6(@types/node@26.6.12)(jiti@2.7.0)))(svelte@5.63.0(@typescript-eslint/types@8.79.0))(typescript@6.0.3)(vite@8.4.6(@types/node@26.6.12)(jiti@2.7.0)))(svelte@5.63.0(@typescript-eslint/types@8.79.0))':
     dependencies:
       '@prismicio/client': 7.24.0
       '@prismicio/simulator': 0.2.4(@prismicio/client@7.24.0)
